@@ -11,13 +11,24 @@ import java.time.Duration;
 @ConfigurationProperties(prefix = "harmoni.mcp.client")
 public class PosMcpClientProperties {
 
+    /** Direct MCP server URL, used by direct mode. */
     private String url = "http://localhost:8087";
+
     private String sseEndpoint = "/api/v1/mcp/sse";
+
     private boolean enabled = true;
-    private String token;
-    private String username = "Kasir1";
-    private String roles;
-    private String permissions = "order:view,report:view,menu:view,menu:edit,organization:read,customer:read";
-    private String scopes;
+
     private Duration requestTimeout = Duration.ofSeconds(30);
+
+    /** Session mode: {@code gateway} forwards the caller JWT, {@code direct} sends caller headers. */
+    private String mode = "gateway";
+
+    /** Gateway base URL used in gateway mode. */
+    private String gatewayUrl = "http://localhost:8080";
+
+    /** How long a cached per-user MCP session is reused. */
+    private Duration sessionTtl = Duration.ofMinutes(5);
+
+    /** Maximum number of cached per-user MCP sessions. */
+    private int sessionMax = 32;
 }

@@ -15,10 +15,8 @@ import java.time.Duration;
 public class AiConfig {
 
     @Bean
-    public ChatClient dashboardChatClient(OpenAiChatModel model, AiProperties properties) {
-        return ChatClient.builder(model)
-                .defaultSystem(properties.getPageSystemPrompt())
-                .build();
+    public ChatClient dashboardChatClient(OpenAiChatModel model) {
+        return ChatClient.builder(model).build();
     }
 
     @Bean

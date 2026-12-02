@@ -10,8 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(properties = {
         "spring.ai.openai.api-key=test",
         "harmoni.ai.enabled=false",
-        "harmoni.mcp.client.enabled=false",
-        "RAG_ENABLED=false"
+        "harmoni.mcp.client.enabled=false"
 })
 class AiServiceApplicationTests {
 
@@ -23,9 +22,9 @@ class AiServiceApplicationTests {
     }
 
     @Test
-    void loadsPageSystemPrompt() {
-        assertThat(properties.getPageSystemPrompt())
-                .contains("Harmoni page assistant")
-                .contains("Do not invent business data");
+    void loadsAgentSystemPrompt() {
+        assertThat(properties.getAgentSystemPrompt())
+                .contains("Harmoni Business Operations AI Analyst")
+                .contains("Do not invent sales");
     }
 }
